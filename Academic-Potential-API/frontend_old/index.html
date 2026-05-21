@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Potential Evaluator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Academic Potential <span class="highlight">Evaluator</span></h1>
+            <p>An API-Based Approach using Multilayer Perceptron Neural Networks to evaluate employment potential.</p>
+        </header>
+
+        <main class="dashboard">
+            <div class="card form-card">
+                <h2>Student Profile</h2>
+                <form id="evaluationForm">
+                    <div class="form-group">
+                        <label for="cgpa">CGPA (0 - 10)</label>
+                        <input type="number" id="cgpa" name="cgpa" step="0.01" min="0" max="10" required placeholder="e.g. 8.5">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="attendance">Attendance (%)</label>
+                        <input type="number" id="attendance" name="attendance" step="1" min="0" max="100" required placeholder="e.g. 85">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="internships">Number of Internships</label>
+                        <input type="number" id="internships" name="internships" step="1" min="0" max="10" required placeholder="e.g. 2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="extracurriculars">Extracurricular Score (0 - 10)</label>
+                        <input type="number" id="extracurriculars" name="extracurriculars" step="0.1" min="0" max="10" required placeholder="e.g. 7.5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="technicalSkills">Technical Skills Score (0 - 100)</label>
+                        <input type="number" id="technicalSkills" name="technicalSkills" step="1" min="0" max="100" required placeholder="e.g. 90">
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submitBtn">
+                        <span class="btn-text">Evaluate Potential</span>
+                        <div class="spinner" id="btnSpinner"></div>
+                    </button>
+                </form>
+            </div>
+
+            <div class="card result-card" id="resultCard">
+                <div class="result-placeholder" id="resultPlaceholder">
+                    <div class="icon">🔍</div>
+                    <p>Enter the student data and submit to see the AI evaluation.</p>
+                </div>
+                
+                <div class="result-content hidden" id="resultContent">
+                    <h2>Employment Potential</h2>
+                    <div class="score-circle">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <path class="circle" id="scoreCircle"
+                                stroke-dasharray="0, 100"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                        </svg>
+                        <div class="score-text">
+                            <span id="scoreValue">0</span>%
+                        </div>
+                    </div>
+                    <div class="verdict" id="verdictText">Evaluating...</div>
+                    
+                    <div class="companies-section hidden" id="companiesSection">
+                        <h3>Recommended Placements</h3>
+                        <div class="company-list" id="companyList">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <p class="model-info">Evaluated using Scikit-Learn Multilayer Perceptron Topology.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

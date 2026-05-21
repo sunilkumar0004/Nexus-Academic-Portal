@@ -1,0 +1,11 @@
+John Doe
+Software Engineer
+Skills: Python, JavaScript, React, Node.js, AWS, Docker
+Experience:
+- Software Engineer Intern at Tech Corp: Built a new REST API using Node.js and Express. Improved query performance by 25%.
+- Web Developer Intern at Web Solutions: Designed and implemented a responsive UI using React and TailwindCSS.
+Education:
+- Bachelor of Science in Computer Science, State University
+Projects:
+- E-commerce Platform: Built a full-stack e-commerce platform using MERN stack.
+- Task Manager App: Developed a task management application with React and Firebase.
